@@ -185,4 +185,7 @@ class HistoryRow(
     fun didElevate() = (!this.elevatedBefore && this.elevatedAfter == true)
 
     fun wasNeverElevated() = !(this.elevatedBefore && this.elevatedAfter == true)
+    override fun toString(): String {
+        return "id='$id', startEpoch=$startEpoch, startDir='$startDir', cmd='$cmd', elevatedBefore=$elevatedBefore, elevatedAfter=$elevatedAfter, endDir=$endDir, exitCode=$exitCode, endEpoch=$endEpoch, session=$session"
+    }
 }

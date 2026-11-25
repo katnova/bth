@@ -18,13 +18,6 @@ sealed interface Command {
     /** Auto-generated from [spec], so `--help` output can never drift from what's actually accepted. */
     fun usage(): String {
         val hasSubcommands = subcommands.isNotEmpty()
-        val usageLine = "bth ${prettyNames()} [OPTIONS]${if (hasSubcommands) " COMMAND" else ""}"
-
-        val commandsSection = if (hasSubcommands) {
-            "\nCommands:\n" + subcommands.joinToString("\n") {
-                "  ${it.names.first().padEnd(10)} - ${it.cmdHelp}"
-            } + "\n"
-        } else ""
 
         val optionsSection = spec.filter { it !is OptSpec.Subcommands }.joinToString("\n") {
             when (it) {
@@ -33,24 +26,39 @@ sealed interface Command {
                     val req = if (it.isRequired) '*' else ' '
                     "  $req --${it.name} <value> - ${it.help}"
                 }
+
                 is OptSpec.Subcommands -> "" // Filtered out, but for exhaustiveness
             }
         }
 
+        val hasOptions = optionsSection.isNotBlank()
+
+        val usageLine =
+            "bth ${prettyNames()} ${if (hasOptions) "[OPTIONS]" else if (hasSubcommands) "<COMMAND>" else ""}"
+
+        val commandsSection = if (hasSubcommands) {
+            "\nCommands:\n" + subcommands.joinToString("\n") {
+                "  ${it.names.first().padEnd(10)} - ${it.cmdHelp}"
+            } + "\n"
+        } else ""
+
+
+        val optionsString = """
+${"\n"}Options:
+$optionsSection
+
+* - Indicates required arg            
+        """.trimIndent()
+
         return """
 $cmdHelp
 
-Usage: 
-  $usageLine
-$commandsSection
-Options:
-$optionsSection
-
-* - Indicates required arg
-    """.trimIndent()
+Usage: $usageLine
+$commandsSection${if (hasOptions) optionsString else ""}""".trimIndent()
     }
 
     companion object {
-        val entries: List<Command> = listOf(Version, Preexec, Precmd, Shell, Tui, Config, Session, Bookmark, Help)
+        val entries: List<Command> =
+            listOf(Version, Preexec, Precmd, Shell, Tui, Config, Session, Bookmark, History, Help)
     }
 }
