@@ -48,7 +48,7 @@ internal class InputKPlane(
             InputEvent.LeftArrow     -> query.update { it.copy(filterMode = it.filterMode.previous()) }
             InputEvent.RightArrow         -> query.update { it.copy(filterMode = it.filterMode.next()) }
             InputEvent.SudoMode               -> query.update { it.copy(flags = it.flags.toggle(Flag.SU_MODE)) }
-            InputEvent.CopyMode               -> query.update { it.copy(flags = it.flags.toggle(Flag.CP_MODE)) }
+            InputEvent.CopyMode               -> query.update { it.copy(flags = it.flags.toggle(Flag.CP_FLAG)) }
             InputEvent.SessionMode            -> query.update { it.copy(flags = it.flags.toggle(Flag.SES_MODE)) }
             else -> return false
         }

@@ -1,5 +1,5 @@
 package buildinfo
 
 object BuildInfo {
-    const val VERSION = "0.0.202"
+    const val VERSION = "0.0.203"
 }

@@ -16,7 +16,7 @@ enum class Flag(val display: StyledString) {
             str = " SU "
         )
     ),
-    CP_MODE(
+    CP_FLAG(
         StyledString(
             primaryStyle = SettingOption.TUI_COLOR_CP_MODE.read(),
             str = " CP "

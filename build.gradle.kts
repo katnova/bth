@@ -11,7 +11,7 @@ plugins {
 
 
 group = "xyz.akat.bth"
-version = "0.0.203"
+version = "0.0.204"
 description = "Better Terminal History"
 
 
@@ -72,19 +72,7 @@ kotlin {
             }
         }
 
-        binaries {
-            executable {
-                entryPoint = "main"
-//            freeCompilerArgs += "-Xbinary=objcDisposeOnMain=false"
-//            freeCompilerArgs.add("-Xbinary=disableMmap=false")
-//            freeCompilerArgs.add("-Xbinary=stackProtector=all")
-//            freeCompilerArgs.add("-Xbinary=latin1Strings=false") //kills perf, experimental
-//            freeCompilerArgs.add("-Xbinary=pagedAllocator=false") // experimental
-//            freeCompilerArgs.add("-Xbinary=gc=pmcs") // experimental?
-//            freeCompilerArgs.add("-Xbinary=preCodegenInlineThreshold=40") // experimental
-//            freeCompilerArgs.add("-Xklib-ir-inliner=full") // experimental
-//            freeCompilerArgs.add("-Xpartial-linkage-loglevel=INFO")
-//            freeCompilerArgs.add("-Xbinary=smallBinary=false") //kills perf, experimental
+        binaries.all {
                 when (konanTarget.family) {
                     Family.LINUX -> {
                         linkerOpts = mutableListOf(
@@ -104,7 +92,7 @@ kotlin {
                     }
                     else -> {}
                 }
-            }
+
         }
     }
 
