@@ -11,7 +11,7 @@ plugins {
 
 
 group = "xyz.akat.bth"
-version = "0.0.204"
+version = "0.0.205"
 description = "Better Terminal History"
 
 
@@ -47,6 +47,36 @@ kotlin {
     if (HostManager.hostIsMac) macosArm64()
 
     targets.withType<KotlinNativeTarget>().configureEach {
+
+        binaries {
+            executable {
+                entryPoint = "main"
+            }
+        }
+
+        binaries.all {
+            when (konanTarget.family) {
+                Family.LINUX -> {
+                    linkerOpts = mutableListOf(
+                        "-Wl,-z,relro",
+                        "-Wl,-z,now",
+                        // "-static"
+                    )
+                    freeCompilerArgs += "-Xoverride-konan-properties=" +
+                            "targetSysRoot.linux_x64=/;" +
+                            "libGcc.linux_x64=/usr/lib/gcc/x86_64-pc-linux-gnu/16;" +
+                            "linker.linux_x64=/usr/bin/ld.lld;" +
+                            "crtFilesLocation.linux_x64=usr/lib"
+                    freeCompilerArgs += "-Xbinary=sourceInfoType=libbacktrace"
+                }
+                Family.OSX -> {
+                    linkerOpts("-L$brewPrefix/lib")
+                }
+                else -> {}
+            }
+
+        }
+
         compilations.getByName("main") {
             cinterops {
                 create("sqlite3") { //Shouldn't need extra compiler arg for sqlite on MacOS.
@@ -72,28 +102,7 @@ kotlin {
             }
         }
 
-        binaries.all {
-                when (konanTarget.family) {
-                    Family.LINUX -> {
-                        linkerOpts = mutableListOf(
-                            "-Wl,-z,relro",
-                            "-Wl,-z,now",
-                            // "-static"
-                        )
-                        freeCompilerArgs += "-Xoverride-konan-properties=" +
-                                "targetSysRoot.linux_x64=/;" +
-                                "libGcc.linux_x64=/usr/lib/gcc/x86_64-pc-linux-gnu/16;" +
-                                "linker.linux_x64=/usr/bin/ld.lld;" +
-                                "crtFilesLocation.linux_x64=usr/lib"
-                        freeCompilerArgs += "-Xbinary=sourceInfoType=libbacktrace"
-                    }
-                    Family.OSX -> {
-                        linkerOpts("-L$brewPrefix/lib")
-                    }
-                    else -> {}
-                }
 
-        }
     }
 
     sourceSets {
