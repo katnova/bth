@@ -8,13 +8,14 @@ import model.DrawableLineBuilder
 import model.StrRGB
 import model.StyledString
 import model.XdgDirectories
+import model.db.Row
 import setting.SettingOption
 import setting.Settings.read
 import util.logError
 import util.toPrettyString
 
 class HistoryLineDrawable(
-    val id: String,
+    override val id: String,
     val startEpoch: Instant,
     val startDir: String,
     val cmd: String,
@@ -24,7 +25,7 @@ class HistoryLineDrawable(
     val exitCode: Int?,
     val endEpoch: Instant?,
     val session: Int,
-): Drawable<Int> {
+): Drawable<Int>, Row<String> {
     override fun rasterize(
         yIndex: Int,
         xIndex: Int,

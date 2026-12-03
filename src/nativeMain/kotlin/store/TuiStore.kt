@@ -31,6 +31,7 @@ class TuiStore(
             counts = counts,
         )
     )
+
     val state: StateFlow<TUIState> = _state.asStateFlow()
 
     val view = SliceHandle(_state, scope, { it.view }) { r, s -> r.copy(view = s) }

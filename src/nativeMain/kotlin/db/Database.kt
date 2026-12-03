@@ -3,6 +3,7 @@ package db
 import db.repository.BookmarkRepository
 import db.repository.CommandRepository
 import db.repository.DirectoryRepository
+import db.repository.GroupRepository
 import db.repository.HistoryRepository
 import db.repository.SessionRepository
 
@@ -16,6 +17,7 @@ interface Database : AutoCloseable {
     val sessions: SessionRepository
     val history: HistoryRepository
     val bookmarks: BookmarkRepository
+    val groups: GroupRepository
 
     fun purge()
     fun tableCounts(): Triple<Long, Long, Long>

@@ -4,6 +4,7 @@ import cinterop.NativeSqlite3
 import db.repository.BookmarkRepository
 import db.repository.CommandRepository
 import db.repository.DirectoryRepository
+import db.repository.GroupRepository
 import db.repository.HistoryRepository
 import db.repository.SessionRepository
 import setting.SettingOption
@@ -22,6 +23,7 @@ class NativeSqliteService : Database {
     override val sessions = SessionRepository(sql)
     override val history = HistoryRepository(sql)
     override val bookmarks = BookmarkRepository(sql)
+    override val groups = GroupRepository(sql)
 
     init {
         Schema.createTablesIfNotExists(sql)

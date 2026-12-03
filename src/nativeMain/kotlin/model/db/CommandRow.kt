@@ -1,6 +1,6 @@
 package model.db
 
 data class CommandRow(
-    val id: Int,
+    override val id: Int,
     val command: String,
-)
+): Row<Int>

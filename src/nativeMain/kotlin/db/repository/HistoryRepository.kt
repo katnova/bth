@@ -6,7 +6,7 @@ import builder.SqliteQueryBuilder
 import util.parseEpochRealtime
 import util.sqlEscape
 
-class HistoryRepository(private val sql: NativeSqlite3) : Repository<HistoryLineDrawable> {
+class HistoryRepository(private val sql: NativeSqlite3) : Repository<HistoryLineDrawable, String> {
     private val baseSelectFrom = """
 SELECT h.id,
        h.start_epoch,
@@ -43,6 +43,10 @@ FROM history h
         return sql.execMany(baseSelectFrom).map {
             parseSqliteResultsToHistoryRow(it)
         }
+    }
+
+    override fun delete(id: String) {
+        sql.rawExec("DELETE FROM history WHERE id = $id;")
     }
 
     private fun filterExecMany(

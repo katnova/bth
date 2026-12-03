@@ -24,6 +24,6 @@ data class BookmarkDelete(private val repository: () -> BookmarkRepository = { S
         get() = listOf(cmdId)
 
     override fun execute(args: ParsedArgs) {
-        repository().drop(args.value(cmdId))
+        repository().delete(args.value(cmdId))
     }
 }

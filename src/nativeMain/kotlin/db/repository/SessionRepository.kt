@@ -4,11 +4,15 @@ import cinterop.NativeSqlite3
 import model.db.SessionRow
 import util.parseEpochRealtime
 
-class SessionRepository(private val sql: NativeSqlite3) : Repository<SessionRow> {
+class SessionRepository(private val sql: NativeSqlite3) : Repository<SessionRow, Int> {
     override fun all(): List<SessionRow> {
         return sql.execMany("SELECT id, start_epoch FROM sessions;").map {
             SessionRow(id = it[0].toInt(), startEpoch = parseEpochRealtime(it[1]))
         }
+    }
+
+    override fun delete(id: Int) {
+        sql.rawExec("DELETE FROM sessions WHERE id = $id;")
     }
 
     fun create(now: String): Int {

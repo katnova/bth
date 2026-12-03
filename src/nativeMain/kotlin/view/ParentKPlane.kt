@@ -31,8 +31,12 @@ internal class ParentKPlane(
 ) : KPlane<ParentKPlane.Model>(ctx, layout) {
 
     data class Model(
-        val cursor: Int, val cursorMax: Int, val offset: Int,
-        val filterMode: FilterModes, val flags: Set<Flag>, val totalHists: Long,
+        val cursor: Int,
+        val cursorMax: Int,
+        val offset: Int,
+        val filterMode: FilterModes,
+        val flags: Set<Flag>,
+        val totalHists: Long,
     )
 
     override val model: Flow<Model> = combine(history.state, query.state, counts.state) { historyState, queryState, countsState ->
