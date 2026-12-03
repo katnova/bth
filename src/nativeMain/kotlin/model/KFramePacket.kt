@@ -1,5 +1,7 @@
 package model
 
+import component.HistoryLineDrawable
+
 abstract class KFramePacket(
     open val realRows: UInt,
     open val realCols: UInt,
@@ -7,7 +9,7 @@ abstract class KFramePacket(
 )
 
 data class HistoryKFrame(
-    val renderedHistory: List<HistoryRow>,
+    val renderedHistory: List<HistoryLineDrawable>,
     val cursor: Int,
     override val realRows: UInt,
     override val realCols: UInt,

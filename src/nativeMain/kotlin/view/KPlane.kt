@@ -164,4 +164,4 @@ internal abstract class KPlane<M>(
      * Per-plane draw logic
      */
     protected abstract fun draw(model: M, geo: Geometry)
-}
+} 

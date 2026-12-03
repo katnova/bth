@@ -1,12 +1,12 @@
 package db.repository
 
 import cinterop.NativeSqlite3
-import model.HistoryRow
-import model.SqliteQueryBuilder
+import component.HistoryLineDrawable
+import builder.SqliteQueryBuilder
 import util.parseEpochRealtime
 import util.sqlEscape
 
-class HistoryRepository(private val sql: NativeSqlite3) : Repository<HistoryRow> {
+class HistoryRepository(private val sql: NativeSqlite3) : Repository<HistoryLineDrawable> {
     private val baseSelectFrom = """
 SELECT h.id,
        h.start_epoch,
@@ -24,8 +24,8 @@ FROM history h
          LEFT JOIN directories ed ON ed.id = h.end_dir_id
         """.trimIndent()
 
-    private fun parseSqliteResultsToHistoryRow(res: Array<String>): HistoryRow {
-        return HistoryRow(
+    private fun parseSqliteResultsToHistoryRow(res: Array<String>): HistoryLineDrawable {
+        return HistoryLineDrawable(
             id = res[0],
             startEpoch = parseEpochRealtime(res[1]),
             startDir = res[2],
@@ -39,7 +39,7 @@ FROM history h
         )
     }
 
-    override fun all(): List<HistoryRow> {
+    override fun all(): List<HistoryLineDrawable> {
         return sql.execMany(baseSelectFrom).map {
             parseSqliteResultsToHistoryRow(it)
         }
@@ -50,7 +50,7 @@ FROM history h
         offset: Int = 0,
         sessionFilterId: Int = -1,
         block: (SqliteQueryBuilder) -> SqliteQueryBuilder,
-    ): List<HistoryRow> {
+    ): List<HistoryLineDrawable> {
         val builder = SqliteQueryBuilder(baseSelectFrom)
         return sql.execMany(block(builder).also {
             if (sessionFilterId != -1) {
@@ -61,19 +61,19 @@ FROM history h
             }.reversed()
     }
 
-    fun filter(filter: String, num: Int, offset: Int = 0, sessionFilterId: Int): List<HistoryRow> = filterExecMany(
+    fun filter(filter: String, num: Int, offset: Int = 0, sessionFilterId: Int): List<HistoryLineDrawable> = filterExecMany(
         num = num, offset = offset, sessionFilterId = sessionFilterId
     ) { builder ->
         builder.whereLikeContains("c.command", filter.sqlEscape())
     }
 
-    fun filterPwd(filter: String, num: Int, offset: Int = 0, pwd: String, sessionFilterId: Int): List<HistoryRow> =
+    fun filterPwd(filter: String, num: Int, offset: Int = 0, pwd: String, sessionFilterId: Int): List<HistoryLineDrawable> =
         filterExecMany(num = num, offset = offset, sessionFilterId = sessionFilterId) { builder ->
             builder.whereEquals("sd.path", pwd.sqlEscape())
             builder.whereLikeContains("c.command", filter.sqlEscape())
         }
 
-    fun filterPwdSub(filter: String, num: Int, offset: Int = 0, pwd: String, sessionFilterId: Int): List<HistoryRow> =
+    fun filterPwdSub(filter: String, num: Int, offset: Int = 0, pwd: String, sessionFilterId: Int): List<HistoryLineDrawable> =
         filterExecMany(num = num, offset = offset, sessionFilterId = sessionFilterId) { builder ->
             builder.whereLikePrefix("sd.path", pwd.sqlEscape())
             builder.whereLikeContains("c.command", filter.sqlEscape())

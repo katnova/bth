@@ -9,9 +9,7 @@ import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.value
 import model.FilterModes
 import model.Flag
-import model.HistoryRow
 import model.state.InputEvent
-import model.state.QueryState
 import notcurses.notcurses_refresh
 import store.TuiStore
 import util.buildCommand

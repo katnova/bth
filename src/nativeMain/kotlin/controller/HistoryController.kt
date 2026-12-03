@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import model.FilterModes
 import model.Flag
-import model.HistoryRow
+import component.HistoryLineDrawable
 import model.state.HistoryState
 import model.state.QueryState
 import model.state.SliceHandle
@@ -49,14 +49,14 @@ class HistoryController(
         }
     }
 
-    private fun fetch(req: Request): List<HistoryRow> = when (req.query.filterMode) {
+    private fun fetch(req: Request): List<HistoryLineDrawable> = when (req.query.filterMode) {
         FilterModes.FM_DIR_ALL -> nSqlite.history.filter(req.query.inputBuffer, pageSize(), req.offset, req.sessionId.toInt())
         FilterModes.FM_DIR_PWD -> nSqlite.history.filterPwd(req.query.inputBuffer, pageSize(), req.offset, req.query.cwd, req.sessionId.toInt())
         FilterModes.FM_DIR_SUB -> nSqlite.history.filterPwdSub(req.query.inputBuffer, pageSize(), req.offset, req.query.cwd, req.sessionId.toInt())
     }
 }
 
-private fun HistoryState.withResults(results: List<HistoryRow>, pageSize: Int): HistoryState {
+private fun HistoryState.withResults(results: List<HistoryLineDrawable>, pageSize: Int): HistoryState {
     val newMax = (results.size - 1).coerceAtLeast(0)
     return copy(
         rows = results,

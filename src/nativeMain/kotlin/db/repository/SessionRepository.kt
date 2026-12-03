@@ -1,7 +1,7 @@
 package db.repository
 
 import cinterop.NativeSqlite3
-import model.SessionRow
+import model.db.SessionRow
 import util.parseEpochRealtime
 
 class SessionRepository(private val sql: NativeSqlite3) : Repository<SessionRow> {

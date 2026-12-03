@@ -7,7 +7,7 @@ import kotlin.test.assertTrue
 import kotlin.time.Clock
 import kotlin.time.Instant
 import model.Flag
-import model.HistoryRow
+import component.HistoryLineDrawable
 import model.state.QueryState
 import setting.Settings
 import testUtils.permutations
@@ -36,7 +36,7 @@ class BuildCommandTest {
         )
 
         for (permutation in flagPermutations) {
-            val testHistoryRow = HistoryRow(
+            val testHistoryLineDrawable = HistoryLineDrawable(
                 id = r.nextInt().toString(),
                 startEpoch = startEpochMs,
                 startDir = "/home/test",
@@ -54,13 +54,13 @@ class BuildCommandTest {
             )
 
             val result = buildCommand(
-                testHistoryRow,
+                testHistoryLineDrawable,
                 testQueryState
             )
             // Test sudo get's prepended
             if (permutation.contains(Flag.SU_MODE)) {
                 assertTrue("should start with sudo since SU flag is present, got: $result") {
-                    result.contains("sudo ${testHistoryRow.cmd}")
+                    result.contains("sudo ${testHistoryLineDrawable.cmd}")
                 }
             }
 

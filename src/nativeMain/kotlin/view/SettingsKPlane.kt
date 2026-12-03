@@ -1,12 +1,18 @@
 package view
 
+import component.SettingsLineDrawable
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import model.ActivePlane
-import notcurses.ncplane_putstr_yx
+import model.DrawableLineBuilder
+import model.StyledString
 import model.state.InputEvent
+import notcurses.ncplane_putstr_yx
+import notcurses.va_list
+import setting.Settings
+import setting.Settings.read
 
 @OptIn(ExperimentalForeignApi::class)
 internal class SettingsKPlane(
@@ -18,7 +24,14 @@ internal class SettingsKPlane(
     override val model: Flow<Int> = selected
 
     override fun draw(model: Int, geo: Geometry) {
-        ncplane_putstr_yx(plane, 0, 1, "Settings plane :D  [selected=$model]")
+        var offset = 0
+        for ((key, value) in Settings.settings) {
+            DrawableLineBuilder(offset, 1, geo.rows.toInt())
+                .add(StyledString(str = key.name))
+                .add(StyledString(str = value.toString()))
+                .draw(plane)
+            offset++
+        }
     }
 
     override fun onAction(action: InputEvent): Boolean {

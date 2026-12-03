@@ -15,4 +15,13 @@ data class KeyBind(
     val meta: Boolean = false,
     val supr: Boolean = false,
     val hypr: Boolean = false,
-)
+) {
+    override fun toString(): String {
+        var str = ""
+        if (shift) str += "shift+"
+        if(ctrl) str += "ctl+"
+        if(alt) str += "alt+"
+        if(meta) str += "meta+"
+        return str + keybind
+    }
+}

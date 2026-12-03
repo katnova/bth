@@ -1,15 +1,19 @@
-package model
+package component
 
 import exception.BthException
 import kotlin.math.abs
 import kotlin.time.Clock
 import kotlin.time.Instant
+import model.DrawableLineBuilder
+import model.StrRGB
+import model.StyledString
+import model.XdgDirectories
 import setting.SettingOption
 import setting.Settings.read
 import util.logError
 import util.toPrettyString
 
-class HistoryRow(
+class HistoryLineDrawable(
     val id: String,
     val startEpoch: Instant,
     val startDir: String,
@@ -20,14 +24,14 @@ class HistoryRow(
     val exitCode: Int?,
     val endEpoch: Instant?,
     val session: Int,
-) {
-    fun rasterize(
+): Drawable<Int> {
+    override fun rasterize(
         yIndex: Int,
         xIndex: Int,
-        cursorPos: Int,
-        maxXIndex: Int
+        maxXIndex: Int,
+        data: Int
     ): DrawableLineBuilder { //todo: Consider moving to util
-        val highlighted = (yIndex == cursorPos)
+        val highlighted = (yIndex == data)
         val whitespace = StyledString(
             primaryStyle = SettingOption.TUI_COLOR_DEFAULT.read<StrRGB>(),
             altStyle = SettingOption.TUI_COLOR_HIGHLIGHTED.read<StrRGB>(),
@@ -53,11 +57,11 @@ class HistoryRow(
                 } else {
                     //todo: Conf for top, bottom, or both cursor number guides
                     //todo: Conf for colors (more generally, but important here for shade)
-                    val distance = abs(yIndex - cursorPos)
+                    val distance = abs(yIndex - data)
                     if (distance < SettingOption.TUI_NUMBERS_DISTANCE.read<Int>()) {
                         val shade = (SettingOption.TUI_NUMBERS_STARTING_SHADE.read<Int>().toUInt() - (distance * SettingOption.TUI_NUMBERS_DISTANCE_SHADE_MULT.read<Int>()).coerceIn(0, 255).toUInt()).toULong()
                         StyledString(
-                            primaryStyle = StrRGB(shade, shade, shade, 0u, 0u,0u,0u,0u),
+                            primaryStyle = StrRGB(shade, shade, shade, 0u, 0u, 0u, 0u, 0u),
                             str = distance.toString()
                         )
                     } else {

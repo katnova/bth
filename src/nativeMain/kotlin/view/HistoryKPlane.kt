@@ -22,7 +22,7 @@ internal class HistoryKPlane(
     override fun draw(model: HistoryState, geo: Geometry) {
         if (model.rows.size < geo.rows.toInt()) ncplane_erase(plane)
         model.rows.forEachIndexed { i, row ->
-            row.rasterize(yIndex = i, xIndex = 1, cursorPos = model.cursor, maxXIndex = geo.cols.toInt()).draw(plane)
+            row.rasterize(yIndex = i, xIndex = 1, data = model.cursor, maxXIndex = geo.cols.toInt()).draw(plane)
         }
     }
 

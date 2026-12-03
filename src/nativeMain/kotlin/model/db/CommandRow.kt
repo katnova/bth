@@ -1,4 +1,4 @@
-package model
+package model.db
 
 data class CommandRow(
     val id: Int,

@@ -1,7 +1,7 @@
 package db.repository
 
 import cinterop.NativeSqlite3
-import model.CommandRow
+import model.db.CommandRow
 
 class CommandRepository(private val sql: NativeSqlite3) : Repository<CommandRow> {
     override fun all(): List<CommandRow> {

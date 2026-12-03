@@ -1,7 +1,7 @@
 package db.repository
 
 import cinterop.NativeSqlite3
-import model.DirectoryRow
+import model.db.DirectoryRow
 
 class DirectoryRepository(private val sql: NativeSqlite3) : Repository<DirectoryRow> {
     override fun all(): List<DirectoryRow> {

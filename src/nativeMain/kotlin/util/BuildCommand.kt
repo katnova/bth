@@ -1,10 +1,10 @@
 package util
 
 import model.Flag
-import model.HistoryRow
+import component.HistoryLineDrawable
 import model.state.QueryState
 
-internal fun buildCommand(record: HistoryRow, queryState: QueryState): String {
+internal fun buildCommand(record: HistoryLineDrawable, queryState: QueryState): String {
     var cmd = ""
     if (Flag.MTD_FLAG in queryState.flags || Flag.CP_FLAG in queryState.flags) cmd += "cd ${queryState.cwd} && "
     if (Flag.SU_MODE in queryState.flags || (Flag.CP_FLAG in queryState.flags && !record.didElevate())) {
