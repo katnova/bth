@@ -4,6 +4,7 @@ import cli.OptSpec
 import cli.ParsedArgs
 import db.StorageLayer
 import db.repository.BookmarkRepository
+import model.db.BookmarkRow
 
 /**
  * Subcommand of [Bookmark]. Inserts a new bookmark record into the db.
@@ -33,8 +34,11 @@ data class BookmarkCreate(private val repository: () -> BookmarkRepository = { S
 
     override fun execute(args: ParsedArgs) {
         val id = repository().insert(
-            cmdId = args.value(cmdId),
-            groupId = args.value(groupId)
+            BookmarkRow(
+                id = -1,
+                cmdId = args.value(cmdId),
+                groupId = args.value(groupId)
+            )
         )
         println(id)
     }

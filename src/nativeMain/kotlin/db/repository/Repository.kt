@@ -12,4 +12,6 @@ import model.db.Row
 sealed interface Repository<T : Row<K>, K : Comparable<K>> {
     fun all(): List<T>
     fun delete(id: K)
+    fun select(id: K): T
+    fun insert(row: T): K
 }

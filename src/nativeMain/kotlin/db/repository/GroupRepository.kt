@@ -19,5 +19,13 @@ class GroupRepository(private val sql: NativeSqlite3): Repository<GroupRow, Int>
         sql.rawExec("DELETE FROM groups WHERE id = $id;")
     }
 
+    override fun select(id: Int): GroupRow {
+        return with(sql.execOne("SELECT id, name FROM groups WHERE id = $id;")) {
+            GroupRow(this[0].toInt(), this[1])
+        }
+    }
 
+    override fun insert(row: GroupRow): Int {
+        return sql.execReturningId("INSERT INTO groups (name) VALUES ('${row.name}');")
+    }
 }

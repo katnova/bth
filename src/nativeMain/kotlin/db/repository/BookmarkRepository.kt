@@ -1,18 +1,7 @@
 package db.repository
 
 import cinterop.NativeSqlite3
-import model.db.Row
-
-data class BookmarkRow(
-    override val id: Int,
-    val cmdId: Int,
-    val groupId: Int?,
-): Row<Int> {
-    override fun toString(): String {
-        return "id=$id, cmdId=$cmdId, groupId=$groupId"
-    }
-
-}
+import model.db.BookmarkRow
 
 class BookmarkRepository(private val sql: NativeSqlite3): Repository<BookmarkRow, Int> {
     override fun all(): List<BookmarkRow> {
@@ -25,8 +14,14 @@ class BookmarkRepository(private val sql: NativeSqlite3): Repository<BookmarkRow
         sql.rawExec("DELETE FROM bookmarks WHERE id = $id;")
     }
 
-    fun insert(cmdId: Int, groupId: Int?): Int {
-        val groupVal = groupId?.toString() ?: "NULL"
-        return sql.execReturningId("INSERT INTO bookmarks (cmd_id, \"group\") VALUES ($cmdId, $groupVal) RETURNING id;")
+    override fun select(id: Int): BookmarkRow {
+        return with(sql.execOne("SELECT id, cmd_id, \"group\" FROM bookmarks WHERE id = $id;")) {
+            BookmarkRow(this[0].toInt(), this[1].toInt(), this[2].toIntOrNull())
+        }
+    }
+
+    override fun insert(row: BookmarkRow): Int {
+        val groupVal = row.groupId?.toString() ?: "NULL"
+        return sql.execReturningId("INSERT INTO bookmarks (cmd_id, \"group\") VALUES (${row.cmdId}, $groupVal) RETURNING id;")
     }
 }

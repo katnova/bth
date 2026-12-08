@@ -8,6 +8,7 @@ package cinterop
  */
 
 import cnames.structs.sqlite3
+import exception.NativeSqlite3Error
 import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.CPointerVar
@@ -27,8 +28,6 @@ import sqlite3.sqlite3_errmsg
 import sqlite3.sqlite3_exec
 import sqlite3.sqlite3_free
 import sqlite3.sqlite3_open
-
-class NativeSqlite3Error(msg: String): Error(msg)
 
 @OptIn(ExperimentalForeignApi::class)
 typealias NativeSqliteConn = CPointer<sqlite3>?
@@ -107,6 +106,18 @@ class NativeSqlite3 {
         val data: MutableList<Array<String>> = mutableListOf()
         rawExec(command) { _, dat ->
             data.add(dat)
+            0
+        }
+        return data
+    }
+
+    /**
+     * Delicate simple helper for just getting back one row
+     */
+    fun execOne(command: String): Array<String> {
+        var data: Array<String> = emptyArray()
+        rawExec(command) { _, dat ->
+            data = dat
             0
         }
         return data

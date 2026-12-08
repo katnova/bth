@@ -49,6 +49,14 @@ FROM history h
         sql.rawExec("DELETE FROM history WHERE id = $id;")
     }
 
+    override fun select(id: String): HistoryLineDrawable {
+        TODO("Not yet implemented")
+    }
+
+    override fun insert(row: HistoryLineDrawable): String {
+        TODO("Not yet implemented")
+    }
+
     private fun filterExecMany(
         num: Int,
         offset: Int = 0,

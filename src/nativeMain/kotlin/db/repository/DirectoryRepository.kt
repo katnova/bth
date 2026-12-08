@@ -13,4 +13,14 @@ class DirectoryRepository(private val sql: NativeSqlite3) : Repository<Directory
     override fun delete(id: Int) {
         sql.rawExec("DELETE FROM directories WHERE id = $id;")
     }
+
+    override fun select(id: Int): DirectoryRow {
+        return with(sql.execOne("SELECT id, path FROM directories WHERE id = $id;")) {
+            DirectoryRow(this[0].toInt(), this[1])
+        }
+    }
+
+    override fun insert(row: DirectoryRow): Int {
+        return sql.execReturningId("INSERT INTO directories (path) VALUES ('${row.path}') RETURNING id;")
+    }
 }
