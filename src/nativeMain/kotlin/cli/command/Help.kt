@@ -27,6 +27,9 @@ Usage:
 For more help for a specific command, add `--help` after it. Example:
   bth <COMMAND> --help
 
+Some commands have aliases, and are annotated like this:
+    bth [command, cmd]
+
 Commands:
 ${Command.entries.joinToString("\n") { "  ${it.prettyNames().padEnd(maxPad)} - ${it.cmdHelp}" }}
         """.trimIndent()

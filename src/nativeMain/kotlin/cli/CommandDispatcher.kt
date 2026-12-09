@@ -7,7 +7,7 @@ import util.logWarn
 object CommandDispatcher {
     fun execute(args: Array<String>) {
         val name = args.firstOrNull() ?: throw UnknownArgumentException(
-            "No command given. Run 'bth help' for usage."
+            "No command specified. Run 'bth help' for usage."
         )
 
         val command = Command.entries.firstOrNull { name in it.names }
@@ -18,8 +18,8 @@ object CommandDispatcher {
 
         val rest = args.drop(1)
         if (rest.contains("--help")) {
-            val target = findHelpTarget(command, rest)
-            println(target.usage())
+            val path = findHelpPath(command, rest)
+            println(path.last().usage(parents = path.dropLast(1)))
             return
         }
 
@@ -30,16 +30,12 @@ object CommandDispatcher {
         }
     }
 
-    fun findHelpTarget(root: Command, rest: List<String>): Command {
-        var current = root
-        var remaining = rest
-        while (remaining.isNotEmpty()) {
-            val next = remaining.first()
-            if (next == "--help") break
-            val sub = current.subcommands.firstOrNull { next in it.names } ?: break
-            current = sub
-            remaining = remaining.drop(1)
+    fun findHelpPath(root: Command, rest: List<String>): List<Command> {
+        val path = mutableListOf(root)
+        for (token in rest) {
+            if (token == "--help") break
+            path += path.last().subcommands.firstOrNull { token in it.names } ?: break
         }
-        return current
+        return path
     }
 }

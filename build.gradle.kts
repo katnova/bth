@@ -11,7 +11,7 @@ plugins {
 
 
 group = "xyz.akat.bth"
-version = "0.0.208"
+version = "0.0.210"
 description = "Better Terminal History"
 
 

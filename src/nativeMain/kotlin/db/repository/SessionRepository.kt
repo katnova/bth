@@ -1,7 +1,6 @@
 package db.repository
 
 import cinterop.NativeSqlite3
-import kotlin.time.Clock.System.now
 import model.db.SessionRow
 import util.parseEpochRealtime
 

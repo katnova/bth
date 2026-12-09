@@ -13,10 +13,17 @@ sealed interface Command {
 
     fun execute(args: ParsedArgs)
 
-    fun prettyNames(): String = names.joinToString(", ")
+    fun prettyNames(): String {
+        return if(names.size > 1) {
+            "[${names.joinToString(", ")}]"
+        } else {
+            names.joinToString(", ")
+        }
+    }
 
-    /** Auto-generated from [spec], so `--help` output can never drift from what's actually accepted. */
-    fun usage(): String {
+    /** Auto-generates from [spec], so `--help` output can never drift from what's actually accepted. */
+    fun usage(parents: List<Command> = emptyList()): String {
+        val fullName = (parents.map { it.names.first() } + prettyNames()).joinToString(" ")
         val hasSubcommands = subcommands.isNotEmpty()
 
         val optionsSection = spec.filter { it !is OptSpec.Subcommands }.joinToString("\n") {
@@ -34,11 +41,11 @@ sealed interface Command {
         val hasOptions = optionsSection.isNotBlank()
 
         val usageLine =
-            "bth ${prettyNames()} ${if (hasOptions) "[OPTIONS]" else if (hasSubcommands) "<COMMAND>" else ""}"
+            "bth $fullName ${if (hasOptions) "[OPTIONS]" else if (hasSubcommands) "<COMMAND>" else ""}"
 
         val commandsSection = if (hasSubcommands) {
             "\nCommands:\n" + subcommands.joinToString("\n") {
-                "  ${it.names.first().padEnd(10)} - ${it.cmdHelp}"
+                "  ${it.prettyNames().padEnd(10)} - ${it.cmdHelp}"
             } + "\n"
         } else ""
 
